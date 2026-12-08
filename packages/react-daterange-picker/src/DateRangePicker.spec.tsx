@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { act } from 'react';
@@ -51,8 +51,9 @@ describe('DateRangePicker', () => {
       </form>,
     );
 
-    const form = container.querySelector('form') as HTMLFormElement;
+    const form = container.querySelector('form');
     const customInputs = container.querySelectorAll('[data-input="true"]');
+    assert(form);
 
     expect(customInputs).toHaveLength(6);
 
@@ -107,11 +108,10 @@ describe('DateRangePicker', () => {
 
     const calendarButton = page.getByTestId('calendar-button');
     const clearButton = page.getByTestId('clear-button');
-    const dateInputs = container.querySelectorAll(
+    const [dateFromInput, dateToInput] = container.querySelectorAll(
       '.react-daterange-picker__inputGroup',
-    ) as unknown as [HTMLDivElement, HTMLDivElement];
-
-    const [dateFromInput, dateToInput] = dateInputs;
+    );
+    assert(dateFromInput && dateToInput);
 
     const nativeFromInput = dateFromInput.querySelector('input[type="date"]');
     const dayFromInput = dateFromInput.querySelector('input[name="day"]');
@@ -146,11 +146,10 @@ describe('DateRangePicker', () => {
 
     const { container } = await render(<DateRangePicker {...defaultProps} {...placeholderProps} />);
 
-    const dateInputs = container.querySelectorAll(
+    const [dateFromInput, dateToInput] = container.querySelectorAll(
       '.react-daterange-picker__inputGroup',
-    ) as unknown as [HTMLDivElement, HTMLDivElement];
-
-    const [dateFromInput, dateToInput] = dateInputs;
+    );
+    assert(dateFromInput && dateToInput);
 
     const dayFromInput = dateFromInput.querySelector('input[name="day"]');
     const monthFromInput = dateFromInput.querySelector('input[name="month"]');
@@ -632,9 +631,8 @@ describe('DateRangePicker', () => {
   it('closes Calendar when changing value by default', async () => {
     const { container } = await render(<DateRangePicker {...defaultProps} isOpen />);
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -652,9 +650,8 @@ describe('DateRangePicker', () => {
   it('closes Calendar when changing value with prop closeCalendar = true', async () => {
     const { container } = await render(<DateRangePicker {...defaultProps} closeCalendar isOpen />);
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -674,9 +671,8 @@ describe('DateRangePicker', () => {
       <DateRangePicker {...defaultProps} closeCalendar={false} isOpen />,
     );
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -698,7 +694,8 @@ describe('DateRangePicker', () => {
       <DateRangePicker {...defaultProps} isOpen shouldCloseCalendar={shouldCloseCalendar} />,
     );
 
-    const firstTile = container.querySelector('.react-calendar__tile') as HTMLButtonElement;
+    const firstTile = container.querySelector('.react-calendar__tile');
+    assert(firstTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
