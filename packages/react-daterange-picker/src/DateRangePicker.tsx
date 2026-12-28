@@ -375,7 +375,7 @@ export default function DateRangePicker(props: DateRangePickerProps): React.Reac
   } = props;
 
   const [isOpenState, setIsOpen] = useState(isOpenProps);
-  const isOpen = disabled ? null : isOpenState;
+  const isOpen = disabled || disableCalendar ? null : isOpenState;
   const wrapper = useRef<HTMLDivElement>(null);
   const calendarWrapper = useRef<HTMLDivElement>(null);
 
@@ -458,6 +458,7 @@ export default function DateRangePicker(props: DateRangePickerProps): React.Reac
     if (
       // Internet Explorer still fires onFocus on disabled elements
       disabled ||
+      disableCalendar ||
       isOpen ||
       !openCalendarOnFocus ||
       event.target.dataset.select === 'true'
@@ -621,7 +622,7 @@ export default function DateRangePicker(props: DateRangePickerProps): React.Reac
   }
 
   function renderCalendar() {
-    if (!isOpen || disableCalendar) {
+    if (!isOpen) {
       return null;
     }
 
